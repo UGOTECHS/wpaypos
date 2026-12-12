@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>POS Integration API v1.3.26 — WPAY Payment Terminal</title>
+<title>POS Integration API v1.3.31 — WPAY Payment Terminal</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <style>
@@ -498,7 +498,7 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
         <span class="sh-subtitle">WPAY</span>
       </div>
     </div>
-    <span class="sh-firmware">QA_1.3.26</span>
+    <span class="sh-firmware">QA_1.3.31</span>
   </div>
 
   <div class="nav-group">
@@ -591,9 +591,9 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
         <div class="hero-eyebrow">REST API Specification</div>
         <h1>POS Integration API</h1>
         <div class="hero-meta">
-          <span class="hero-badge">API v1.3.26</span>
+          <span class="hero-badge">API v1.3.31</span>
           <span class="hero-badge">WPAY</span>
-          <span class="hero-badge">QA_1.3.26</span>
+          <span class="hero-badge">QA_1.3.31</span>
         </div>
         <p class="hero-desc">REST API specification for integrating a third-party POS system with a WPAY payment terminal over a local network. Covers all transaction types, receipt options, async mode, and signature approval flow.</p>
       </div>
@@ -1425,6 +1425,9 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
           <tr><td class="field-name">PrinterStatus</td><td class="field-type">string</td><td><span class="badge badge-o">O</span></td><td>Printer state text returned by the terminal when available.</td></tr>
           <tr><td class="field-name">ReceiptType</td><td class="field-type">int</td><td><span class="badge badge-m">M</span></td><td>Indicates the receipt format returned. See <a class="doc-table-ref" href="#ref-res-01">Table RES-01</a>.</td></tr>
           <tr><td class="field-name">Merchant</td><td class="field-type">string(2)</td><td><span class="badge badge-o">O</span></td><td>Merchant that executed the transaction.</td></tr>
+          <tr><td class="field-name">wszMerchantIDNumber</td><td class="field-type">string</td><td><span class="badge badge-o">O</span></td><td>Merchant ID the transaction was processed with.</td></tr>
+          <tr><td class="field-name">wszTerminalIDNumber</td><td class="field-type">string</td><td><span class="badge badge-o">O</span></td><td>Terminal ID the transaction was processed with.</td></tr>
+          <tr><td class="field-name">PartnerID</td><td class="field-type">string(32)</td><td><span class="badge badge-o">O</span></td><td>Partner ID of the merchant, configured in TMS. Empty when no Partner ID is set.</td></tr>
           <tr><td class="field-name">TxnType</td><td class="field-type">string(9)</td><td><span class="badge badge-m">M</span></td><td>Type of transaction (matches request <code>TxnType</code>).</td></tr>
           <tr><td class="field-name">IdShift</td><td class="field-type">uint</td><td><span class="badge badge-m">M</span></td><td>Shift identifier.</td></tr>
           <tr><td class="field-name">IdShiftName</td><td class="field-type">uint</td><td><span class="badge badge-m">M</span></td><td>Shift name identifier.</td></tr>
@@ -1808,6 +1811,9 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
   "Response": {
     "Transaction": {
       "Merchant": "1",
+      "wszMerchantIDNumber": "{{merchantId}}",
+      "wszTerminalIDNumber": "{{terminalId}}",
+      "PartnerID": "{{partnerId}}",
       "TxnType": "P",
       "Success": true,
       "IdShift": 1,
@@ -3375,6 +3381,18 @@ pre.hljs { border-radius: 6px; font-size: 11.5px; padding: 12px 14px; overflow-x
 
         <div class="timeline-item">
           <div class="timeline-dot latest"></div>
+          <div class="timeline-header">
+            <span class="timeline-version">QA_1.3.31</span>
+            <span class="timeline-date">2026/12/12</span>
+            <span class="timeline-author">by GiaHuy</span>
+          </div>
+          <div class="timeline-notes">
+            <span class="cl-badge new"><span class="cl-badge-type">NEW</span>Transaction Response returns wszMerchantIDNumber, wszTerminalIDNumber and PartnerID (also in Search Transaction and Query Transaction results)</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
           <div class="timeline-header">
             <span class="timeline-version">QA_1.3.26</span>
             <span class="timeline-date">2026/10/20</span>
